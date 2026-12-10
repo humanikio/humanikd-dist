@@ -188,6 +188,40 @@ Everything humanikd writes lives under `~/.humanikd/`. **Back up
 `identity.json`**: it is this machine's enrollment key and cannot be reissued.
 `~/.humanikd/serve.log` is the first place to look when something is wrong.
 
+## What's new in v0.1.42
+
+**humanikd proves which Chrome is on this computer.** Browsers belong to your Claude
+account, and the list Chrome gives only says which browsers have this computer's operating
+system. With one Claude account on two Macs, both looked like Chrome profiles on this
+computer, and linking could pick the other Mac. Now, when you link, humanikd has each of
+those browsers open a page that only this computer can serve (an address on `127.0.0.1`,
+with a one-time code). The one that opens it is linked and shows **Verified**. A tab opens
+for a moment in each of those browsers, including on your other computers, and closes again.
+Your other computers are never removed from your Claude account; they are only not offered
+here.
+
+If the check cannot run, for example because your Chrome blocks `127.0.0.1`, humanikd links
+from the list alone, as before, and the link shows **Not verified**. Jobs use it the same way.
+
+humanikd checks the link again when it starts and when it reconnects, at most every 10
+minutes, and when you press **Check** (`humanikd chrome verify`). If a check shows the linked
+browser is on another computer, browser jobs here are refused until you link again. **Name
+it in Chrome** (`humanikd chrome name`) opens Chrome's own Connect screen so you can name the
+linked browser. How it works: [Connecting this computer's Chrome](https://docs.humanik.io/docs/devices/frameworks/claude-code/browser-connection).
+
+## What's new in v0.1.41
+
+**Claude Code jobs get the Humanik skill guides.** When a job brings Humanik's tools, it can
+now also bring the skills that go with them: a short list of the skills the agent may use,
+and each skill's full instructions. Claude Code on this computer sees the list in its
+instructions and can read each skill as an MCP resource of the `hos` server
+(`hos://skills/{name}`), the same way an agent in the cloud does. The texts come with the
+job and are read from memory: they name no file or address on this computer and give the
+agent no new access. Reading a resource uses Claude Code's `ReadMcpResourceTool`, which is
+allowed under **Everything** or when you add it in **Machine › Access**; without it the
+agent still sees the list and loads a skill through Humanik's tools. Older versions of
+humanikd ignore the skills and run jobs as before.
+
 ## What's new in v0.1.37
 
 **Browser jobs are not stopped when they select this computer's Chrome.** Claude Code's

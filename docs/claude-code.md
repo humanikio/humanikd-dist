@@ -238,7 +238,7 @@ claude -p
 | `--setting-sources user` | Uses the setup's own settings, never settings files inside the job's folder, which a job could write |
 | `--session-id` / `--resume` | One conversation per chat, continued by later messages |
 | `--tools` | Which built-in tools exist in the job: your Tools list, without MCP names. `default` when Tools is Everything |
-| `--mcp-config` | The office's tools, through a small server humanikd runs for the job |
+| `--mcp-config` | The office's tools, through a small server humanikd runs for the job (named `hos`). When the job brings Humanik skills, the same server also gives Claude Code the list of skills the agent may use (in its instructions) and each skill's text as a resource, `hos://skills/{name}`. The texts come with the job and are read from memory: they name nothing on this computer. Reading one uses Claude Code's `ReadMcpResourceTool`, which your Tools list must allow (it is in **Everything**); without it the agent still sees the list |
 | `--strict-mcp-config` | Leaves out every connector and MCP server of your own |
 | `--chrome` | Starts Claude in Chrome |
 | `--settings` | When a switch under Folders jobs may use is on: the hook that holds file tools to those folders, and the command sandbox. With the browser on: the browser check that runs before every browser action (see Browser below) |
@@ -278,20 +278,40 @@ In the app:
    Claude extension signed in.
 2. Open **Frameworks › Claude Code**. In **Browser (Claude in Chrome)**, turn on
    **Let jobs use Chrome** and press **Save and restart** if it was off.
-3. Press **Link this computer's Chrome**. It takes a few seconds. humanikd asks
-   the Claude extension which browser is on this computer and saves it. Nobody is
-   asked anything, on this computer or any other.
+3. Press **Link this computer's Chrome**. It takes up to a minute. humanikd asks
+   the Claude extension for the browsers on your Claude account, then checks which
+   one is on this computer: it has each browser with this computer's system open
+   a page that only this computer can serve (an address on `127.0.0.1`). The
+   browser that opens it is on this computer. A tab opens for a moment in each of
+   those browsers, including on your other computers, and closes again. Nobody is
+   asked anything when one browser passes.
 4. If more than one Chrome profile on this computer is signed in to the Claude
    extension, each profile counts as its own browser, and the page lists them as
    Profile 1, Profile 2 and so on. Press **Use this profile** on the one jobs
    should use. Chrome does not say which profile is which, so each row shows when
-   it connected: the profile you opened last connected last. Only profiles on
-   this computer can be chosen.
-5. The line **This computer's Chrome is linked** gets a tick. No restart is
-   needed: each job reads the link when it starts.
+   it connected: the profile you opened last connected last. Only profiles that
+   passed the check can be chosen.
+5. The line **This computer's Chrome is linked** gets a tick, and the link shows
+   **Verified**. No restart is needed: each job reads the link when it starts.
+
+If the check cannot run (for example, your Chrome blocks pages on `127.0.0.1`),
+humanikd links from the browser list alone, as older versions did, and shows the
+link as **Not verified**. When several browsers could be this computer's, it
+says so, because one may be another computer with the same system.
+
+**Check** tests the link again now. humanikd also checks it by itself when it
+starts and when it reconnects, at most every 10 minutes. If a check shows the
+linked browser is on another computer, browser jobs here are refused until you
+press **Link again**. Your other computers stay on your Claude account; humanikd
+only stops using them here.
+
+**Name it in Chrome** opens Chrome's own Connect screen. Click **Connect** in
+Chrome on this computer and type a name; the page then shows that name. It does
+not change the link. If you click Connect on another computer, nothing changes.
 
 In a terminal: `humanikd chrome link`, then `humanikd chrome link --pick` when it
-lists several profiles. `humanikd chrome status` shows the link.
+lists several profiles. `humanikd chrome verify` checks the link,
+`humanikd chrome name` names it, and `humanikd chrome status` shows it.
 
 What the link does:
 
