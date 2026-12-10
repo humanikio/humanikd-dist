@@ -44,6 +44,9 @@ The rows below are the problems whose message points somewhere other than the ca
 | --- | --- |
 | `None of the browsers on your Claude account is on this computer` | Chrome is not open here, or the Claude extension here is signed out or signed in to another Claude account. Open Chrome, check the extension, and link again |
 | A list of Chrome profiles to choose from | More than one Chrome profile on this computer is signed in to the extension. Press **Use this profile** on the one jobs should use, or run `humanikd chrome link --pick` |
+| **Not verified** on the link | humanikd could not check that the browser is on this computer (no page reached `127.0.0.1`). Open Chrome on this computer and press **Check**. If your Chrome blocks `127.0.0.1` (some work-managed Chrome does), the link keeps working, unverified |
+| `This link points to Chrome on another computer` | A check opened a page in the linked browser and the page never reached this computer. Press **Link again** (or `humanikd chrome link`). Browser jobs here are refused until then |
+| A tab opened in Chrome on my other computer | Linking and **Check** open a page in each browser with this computer's system, to find the one that is here. The tab closes by itself |
 | `The list of Chrome profiles is out of date` | More than 10 minutes passed since the list was made. Press **Link this computer's Chrome** again |
 | A job says `this computer's Chrome is not linked` | Link it on **Frameworks › Claude Code**, or run `humanikd chrome link`. No restart is needed |
 | A job says `call select_browser with deviceId …` | The agent tried a browser action before selecting this computer's Chrome. It is told which browser to select and normally goes on by itself |
