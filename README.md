@@ -188,6 +188,29 @@ Everything humanikd writes lives under `~/.humanikd/`. **Back up
 `identity.json`**: it is this machine's enrollment key and cannot be reissued.
 `~/.humanikd/serve.log` is the first place to look when something is wrong.
 
+## What's new in v0.1.44
+
+**The two hour agent limit now reaches every machine, however it was updated.** v0.1.43 changed an
+old `request_timeout: 30m` to `2h` only when it was installed with the install command or by a
+v0.1.43 app. Updating from the v0.1.42 app skipped it. Now humanikd makes the change itself the first
+time it starts: exactly `30m` under `claude_agent` or `openclaw` becomes `2h`, and the old file is
+kept as `config.yaml.before-0.1.43`. That copy also means it is done: if you set 30m again yourself
+later, it is kept. Any other value, and the Ollama limit, are never touched.
+
+## What's new in v0.1.43
+
+**New setups get two hours per agent turn, and a run says when this machine stopped it.** The
+setup wizard used to write `request_timeout: 30m`, which overrides the two hour default, so long
+runs stopped at exactly thirty minutes. It now writes `2h`. When this machine's limit ends a run,
+the run now says so ("stopped by this machine's run time limit") and where to raise it, instead
+of a bare "context deadline exceeded".
+
+**Updating with the install command fixes machines set up before it.** It changes
+`request_timeout: 30m` to `2h` under `claude_agent` and `openclaw` in `~/.humanikd/config.yaml`,
+keeps the old file as `config.yaml.before-0.1.43`, and restarts on the new value. Any other value you
+set is kept, and the Ollama limit is not touched. Updating from the v0.1.42 Humanik app missed this
+step; v0.1.44 fixes that.
+
 ## What's new in v0.1.42
 
 **humanikd proves which Chrome is on this computer.** Browsers belong to your Claude
