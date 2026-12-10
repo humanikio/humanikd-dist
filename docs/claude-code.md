@@ -345,7 +345,9 @@ agent cannot skip it.
   job does on a web page.
 - **A refused action does not end the job.** The agent is told why, for example
   "call select_browser with deviceId … before any other browser action", and
-  normally selects this computer's Chrome and goes on.
+  normally selects this computer's Chrome and goes on. This includes a select of
+  another browser, for example an id the agent kept from an earlier conversation:
+  since v0.1.45 the job is stopped only if another browser was really selected.
 - **Each job selects again.** The selection belongs to one job. The next job
   starts unselected, because another computer may have become the browser picked
   last in between.
@@ -360,8 +362,22 @@ On Windows the page cannot always check "Chrome can reach Claude Code", because
 Chrome keeps that setting in the registry there. The line then says it could not
 check, instead of "not yet". If jobs can use Chrome, it is done.
 
-Link again after reinstalling the extension or changing Chrome profile.
-`humanikd chrome status` shows the link; `humanikd chrome unlink` removes it.
+### Keep this link working
+
+When you link, the app asks whether humanikd may keep the link working by
+itself. With that on, when a job finds this computer's Chrome not connected
+(Chrome is closed, or the extension got a new id after a reinstall), humanikd
+opens Chrome on this computer, runs the same `127.0.0.1` check, and links the
+one browser that passes in place of the old one. The job is told the new id and
+goes on. A browser that fails the check is never linked; if several Chrome
+profiles here pass, it asks you to link again and choose. It stays on until you
+turn off **Keep this link working** on the Browser card, or run
+`humanikd chrome repair off` (`humanikd chrome link --repair` turns it on when
+linking from a terminal). Links made before v0.1.45 have it off.
+
+With it off, link again after reinstalling the extension or changing Chrome
+profile. `humanikd chrome status` shows the link and this setting;
+`humanikd chrome unlink` removes it.
 
 Claude Code's docs: [Claude in Chrome](https://code.claude.com/docs/en/chrome).
 
