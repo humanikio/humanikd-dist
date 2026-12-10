@@ -188,6 +188,23 @@ Everything humanikd writes lives under `~/.humanikd/`. **Back up
 `identity.json`**: it is this machine's enrollment key and cannot be reissued.
 `~/.humanikd/serve.log` is the first place to look when something is wrong.
 
+## What's new in v0.1.45
+
+**A browser job is no longer stopped for naming the wrong Chrome, and the link can repair itself.**
+When a job asked for a browser that is not this computer's linked Chrome, humanikd stopped the whole
+job, even though its browser guard had already refused the request and named the right browser. Now
+the job is told the right browser and goes on; it is stopped only if another browser was really
+selected.
+
+When you link this computer's Chrome, the app now asks whether humanikd may **keep this link
+working**. With that on, when a job finds this computer's Chrome not connected (Chrome is closed, or
+the extension got a new id after a reinstall), humanikd opens Chrome on this computer, checks which
+browser opens a page on this computer's own address (127.0.0.1), links that one in place of the old
+one, and tells the job the new id. It never links a browser that fails the check, so Chrome on your
+other computers is never used. Turn it off with the switch on the Browser card, or
+`humanikd chrome repair off`; `humanikd chrome link --repair` turns it on from the command line.
+Links made before this version have it off until you turn it on.
+
 ## What's new in v0.1.44
 
 **The two hour agent limit now reaches every machine, however it was updated.** v0.1.43 changed an

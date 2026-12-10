@@ -50,7 +50,9 @@ The rows below are the problems whose message points somewhere other than the ca
 | `The list of Chrome profiles is out of date` | More than 10 minutes passed since the list was made. Press **Link this computer's Chrome** again |
 | A job says `this computer's Chrome is not linked` | Link it on **Frameworks › Claude Code**, or run `humanikd chrome link`. No restart is needed |
 | A job says `call select_browser with deviceId …` | The agent tried a browser action before selecting this computer's Chrome. It is told which browser to select and normally goes on by itself |
-| Browser jobs keep being refused after a select | The linked Chrome is closed, or its extension was reinstalled and has a new id. Open Chrome and link again |
+| Browser jobs keep being refused after a select | The linked Chrome is closed, or its extension was reinstalled and has a new id. Turn on **Keep this link working** so humanikd repairs it, or open Chrome and link again |
+| A job says `humanikd tried to reconnect this computer's Chrome and could not` | Keep this link working is on, and no browser here passed the check after Chrome was opened, or several Chrome profiles passed. Open Chrome on this computer and check the extension is signed in, or link again and choose a profile |
+| A job says `humanikd does not reconnect it by itself on this computer` | Keep this link working is off and this computer's Chrome is not connected. Open Chrome, or turn the switch on |
 | What did a browser job do? | **This machine › Logs**, Browser filter: the browser each job selected, each refused action, and every link attempt (`chrome-link.log`) |
 
 ## Windows
