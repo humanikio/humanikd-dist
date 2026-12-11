@@ -188,6 +188,13 @@ Everything humanikd writes lives under `~/.humanikd/`. **Back up
 `identity.json`**: it is this machine's enrollment key and cannot be reissued.
 `~/.humanikd/serve.log` is the first place to look when something is wrong.
 
+## What's new in v0.1.46
+
+**Keep this link working now really repairs the link.** In v0.1.45 the repair was set up but never
+ran during a job: Chrome reports "not connected" as an error, and humanikd only listened for answers
+that were not errors. Now, with Keep this link working on, a job that finds this computer's Chrome
+not connected gets Chrome opened, checked and linked, and carries on.
+
 ## What's new in v0.1.45
 
 **A browser job is no longer stopped for naming the wrong Chrome, and the link can repair itself.**
