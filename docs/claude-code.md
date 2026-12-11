@@ -373,7 +373,8 @@ goes on. A browser that fails the check is never linked; if several Chrome
 profiles here pass, it asks you to link again and choose. It stays on until you
 turn off **Keep this link working** on the Browser card, or run
 `humanikd chrome repair off` (`humanikd chrome link --repair` turns it on when
-linking from a terminal). Links made before v0.1.45 have it off.
+linking from a terminal). Links made before v0.1.45 have it off. The repair runs
+during jobs from v0.1.46; in v0.1.45 the switch is saved but a job is not repaired.
 
 With it off, link again after reinstalling the extension or changing Chrome
 profile. `humanikd chrome status` shows the link and this setting;
